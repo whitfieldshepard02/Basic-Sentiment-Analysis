@@ -13,8 +13,8 @@ tones = ["positive", "neutral", "negative"]
 numTones = [4, 2, 0]
 
 
-
-with open("C:/Users/Whitf/OneDrive/Documentos/VS Coding Projects/GSSE Projects/Sentiment AI/train.csv", newline='', encoding="latin-1") as file:
+# I removed most of the file path because it will differ for everyone and a security risk
+with open("train.csv", newline='', encoding="latin-1") as file:
     reader = csv.reader(file)
     
     for row in reader:
