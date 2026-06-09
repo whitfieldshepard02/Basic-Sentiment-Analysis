@@ -13,8 +13,8 @@ tones = ["positive", "neutral", "negative"]
 numTones = [4, 2, 0]
 
 
-# I removed most of the file path because it will differ for everyone and a security risk
-with open("train.csv", newline='', encoding="latin-1") as file:
+
+with open("C:/Users/Whitf/OneDrive/Documentos/VS Coding Projects/GSSE Projects/Sentiment AI/train.csv", newline='', encoding="latin-1") as file:
     reader = csv.reader(file)
     
     for row in reader:
@@ -22,7 +22,7 @@ with open("train.csv", newline='', encoding="latin-1") as file:
         sentiments.append(0)
         lines.append(row[1])
 
-for i in range(len(wordSentiments)-1):
+for i in range(len(wordSentiments)):
     if(wordSentiments[i] == "positive"):
         sentiments[i] = 4
     elif(wordSentiments[i] == "neutral"):
@@ -34,7 +34,7 @@ for i in range(len(wordSentiments)-1):
     
 
 X_train, X_val, Y_train, Y_val = train_test_split(lines, sentiments, test_size=.2, random_state=42, stratify=sentiments)
-vectorizer = TfidfVectorizer(ngram_range=(1, 2), min_df=2, max_df=.9)
+vectorizer = TfidfVectorizer(ngram_range=(1, 2), min_df=2, max_df=.9, max_features=10000)
 
 X_train_vec = vectorizer.fit_transform(X_train)
 X_val_vec = vectorizer.transform(X_val)
@@ -47,7 +47,7 @@ from sklearn.metrics import classification_report, accuracy_score
 Y_pred = clf.predict(X_val_vec)
 
 print("Accuracy:", accuracy_score(Y_val, Y_pred))
-print(classification_report(Y_val, Y_pred, labels=numTones, target_names=tones))
+print(classification_report(Y_val, Y_pred, target_names=tones))
 
 def predict(text):
     vec = vectorizer.transform([text])
