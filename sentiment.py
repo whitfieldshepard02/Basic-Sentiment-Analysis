@@ -14,7 +14,7 @@ numTones = [4, 2, 0]
 
 
 
-with open("C:/Users/Whitf/OneDrive/Documentos/VS Coding Projects/GSSE Projects/Sentiment AI/train.csv", newline='', encoding="latin-1") as file:
+with open("train.csv", newline='', encoding="latin-1") as file:
     reader = csv.reader(file)
     
     for row in reader:
